@@ -1,0 +1,19 @@
+[Unit]
+Description=Service to provide a llm motor for local model
+After=network-online.target
+
+[Container]
+ContainerName=vllm
+Image=docker.io/rocm/vllm:rocm7.13.0_gfx120X-all_ubuntu24.04_py3.13_pytorch_2.10.0_vllm_0.19.1
+Network=vllm.network
+PublishPort=8000:8000                    
+AddDevice=/dev/kfd
+AddDevice=/dev/dri
+GroupAdd=keep-groups
+ShmSize=8g
+Volume=vllm-hf-cache.volume:/root/.cache/huggingface
+Exec=vllm serve RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic --host 0.0.0.0 --port 8000 --gpu-memory-utilization 0.85 --max-model-len 8192
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=900 

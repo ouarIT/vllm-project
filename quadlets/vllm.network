@@ -1,0 +1,7 @@
+[Unit]
+Description=Servicio usado para los servicios de vllm (servidor como portal web y herramientas)
+
+[Network]
+Driver=bridge
+Subnet=10.89.0.0/24
+Gateway=10.89.0.1
